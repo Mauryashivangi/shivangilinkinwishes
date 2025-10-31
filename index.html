@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Awataran Diwas Celebration</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Caveat&family=Dancing+Script&display=swap" rel="stylesheet">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <style>
+    body {
+       /* background: linear-gradient(to right, #ffeaa7, #fab1a0);  */
+       background-color: brown; 
+      font-family: 'Caveat', cursive;
+      text-align: center;
+      padding-top: 50px;
+    }
+    #cake {
+      width: 250px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    #cake:hover {
+      transform: scale(1.05);
+    }
+    #message {
+      font-size: 30px;
+      color: white;
+      margin-top: 30px;
+      display: none;
+      font-family: 'Dancing Script', cursive;
+    }
+    .fade-img {
+      height: 350px;;
+      width: 180px;
+      margin: 20px;
+      opacity: 0;
+      /* transition: opacity 2s ease, transform 0.3s ease; */
+      border-radius: 20px;
+      position: relative;
+    }
+    .visible {
+      opacity: 1;
+    }
+    .fade-img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.6), 0 0 40px rgba(255, 255, 255, 0.4);
+    }
+    #birthdayMessage {
+      display: none;
+      font-size: 30px;
+      font-family: 'Pacifico', cursive;
+      color: white;
+      /* text-shadow: 2px 2px #ffeaa7; */
+    }
+  </style>
+</head>
+<body onload="showCakePopup()">
+
+  <img src="birth-day-happy-birth-day.gif" id="cake" alt="Cake Image">
+  <audio id="celebrationMusic" src="happy-birthday-festive-music-414654.mp3"></audio>
+  <p id="message"></p>
+
+  <div id="images">
+    <img src="IMG-20241128-WA0013.jpg" class="fade-img" id="img1" />
+    <img src="IMG-20241128-WA0014.jpg" class="fade-img" id="img2" />
+    <img src="ma'am9.jpg" class="fade-img" id="img3" />
+  </div>
+
+  <p id="birthdayMessage">🎉 Happy Birthday Ma’am 🎉</p>
+
+  <script>
+    function showCakePopup() {
+      setTimeout(() => {
+        alert("🎂 Please click the image to begin the celebration!");
+      }, 500);
+    }
+
+    const cake = $("#cake");
+    const music = $("#celebrationMusic")[0];
+    const message = $("#message");
+    const text = "A Tragedy when A Mature Mind,Kind Heart and and Egoistic Soul are in Same Body.🎉";
+    const images = [$("#img1"), $("#img2"), $("#img3")];
+
+    // Confetti on cake hover
+    cake.on("mouseenter", () => {
+      confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+    });
+
+    // Cake click triggers everything
+    cake.on("click", () => {
+      cake.hide();
+      music.play();
+      message.show();
+
+      let i = 0;
+      const words = text.split(" ");
+      const interval = setInterval(() => {
+        if (i < words.length) {
+          message.append(words[i] + " ");
+          i++;
+
+          if (i === 3) images[0].addClass("visible");
+          if (i === 6) images[1].addClass("visible");
+          if (i === 9) {
+            images[2].addClass("visible");
+
+            // Popup after all images are visible
+            setTimeout(() => {
+              alert("🎈 Please click any image!");
+            }, 500);
+          }
+        } else {
+          clearInterval(interval);
+        }
+      }, 300);
+    });
+
+    // Confetti + Message on image click
+    images.forEach(img => {
+      img.on("click", () => {
+        $("#birthdayMessage").show();
+        confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 } });
+        setTimeout(() => {
+          $("#birthdayMessage").hide();
+        }, 3000);
+      });
+    });
+  </script>
+
+</body>
+</html>
